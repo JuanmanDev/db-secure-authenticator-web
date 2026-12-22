@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt build",
+    "build:bun": "nuxt build --preset=bun",
+    "build:aot": "nuxt build --preset=bun && bun build --compile --aot .output/server/index.mjs --outfile dist/db-secure-auth",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare"

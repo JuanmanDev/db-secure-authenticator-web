@@ -21,11 +21,19 @@ npm run dev
 # open http://localhost:3000
 ```
 
-Production:
+Production with Bun / Docker:
 
 ```bash
-npm run build
-node .output/server/index.mjs
+bun install
+bun run build:bun
+bun run .output/server/index.mjs
+```
+
+Or via Docker (`oven/bun:1-alpine`):
+
+```bash
+docker build -t db-secure-authenticator-web .
+docker run -p 3000:3000 -v db-data:/app/data db-secure-authenticator-web
 ```
 
 ## Installation via HACS
